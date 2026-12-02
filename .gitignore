@@ -1,0 +1,21 @@
+# file này dùng để báo git bỏ qua các thư mục và file không cần đẩy lên github
+
+# bỏ qua thư mục tài liệu tham khảo và slide môn học (nặng và không phải mã nguồn dự án)
+BTL/
+slides/
+
+# bỏ qua thư mục cài đặt thư viện của node (nặng và cài lại được bằng npm install)
+node_modules/
+
+# bỏ qua file chứa thông tin bảo mật chạy local (jwt secret, đường dẫn db...)
+.env
+
+# bỏ qua thư mục build sản phẩm của vite frontend
+dist/
+
+# bỏ qua các file log tạm
+*.log
+
+# bỏ qua ảnh bìa sách upload trên máy local, chỉ giữ lại thư mục trống qua file .gitkeep
+backend/uploads/books/*
+!backend/uploads/books/.gitkeep
