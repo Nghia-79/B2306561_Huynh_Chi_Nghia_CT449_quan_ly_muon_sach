@@ -14,8 +14,8 @@ router.get("/health", (req, res) => {
   });
 });
 
-// các nhóm route nghiệp vụ sẽ được mở gắn dần ở giai đoạn 2 theo từng module:
-// router.use("/auth", require("./auth.routes"));
+// gắn các nhóm route nghiệp vụ vào router tổng
+router.use("/auth", require("./auth.routes"));
 // router.use("/publishers", require("./publisher.routes"));
 // router.use("/books", require("./book.routes"));
 // router.use("/borrows", require("./borrow.routes"));
