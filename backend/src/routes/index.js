@@ -18,7 +18,7 @@ router.get("/health", (req, res) => {
 router.use("/auth", require("./auth.routes"));
 router.use("/publishers", require("./publisher.routes"));
 router.use("/books", require("./book.routes"));
-// router.use("/borrows", require("./borrow.routes"));
+router.use("/borrows", require("./borrow.routes"));
 // router.use("/readers", require("./reader.routes"));
 // router.use("/staff", require("./staff.routes"));
 // router.use("/stats", require("./stats.routes"));
