@@ -16,7 +16,7 @@ router.get("/health", (req, res) => {
 
 // gắn các nhóm route nghiệp vụ vào router tổng
 router.use("/auth", require("./auth.routes"));
-// router.use("/publishers", require("./publisher.routes"));
+router.use("/publishers", require("./publisher.routes"));
 // router.use("/books", require("./book.routes"));
 // router.use("/borrows", require("./borrow.routes"));
 // router.use("/readers", require("./reader.routes"));
