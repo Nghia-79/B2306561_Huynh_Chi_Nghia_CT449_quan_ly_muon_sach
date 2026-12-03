@@ -1,0 +1,170 @@
+/* file css tùy biến ghi đè bootstrap 5 cho cổng quản trị và thủ thư
+   đồng bộ bảng màu thư viện editorial với sidebar dọc cố định bên trái */
+
+:root {
+  --admin-bg: #faf8f5;
+  --admin-surface: #ffffff;
+  --admin-soft: #f3efe6;
+  --admin-sidebar: #162e23;
+  --admin-sidebar-hover: rgba(255, 255, 255, 0.08);
+  --admin-primary: #1b4332;
+  --admin-primary-hover: #143325;
+  --admin-accent: #c87d32;
+  --admin-accent-hover: #ad6824;
+  --admin-ink: #1f2421;
+  --admin-border: #e6dfd3;
+  --admin-radius: 14px;
+  --admin-shadow: 0 2px 12px rgba(27, 67, 50, 0.06);
+
+  --bs-primary: #1b4332;
+  --bs-primary-rgb: 27, 67, 50;
+  --bs-body-bg: var(--admin-bg);
+  --bs-body-color: var(--admin-ink);
+  --bs-body-font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--admin-bg);
+  color: var(--admin-ink);
+  min-height: 100vh;
+}
+
+.font-editorial,
+h1,
+h2 {
+  font-family: "Merriweather", Georgia, serif;
+}
+
+/* bố cục chính gồm sidebar dọc bên trái và vùng nội dung bên phải */
+.admin-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.admin-sidebar {
+  width: 256px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #162e23 0%, #1b4332 100%);
+  color: #f4f1ea;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.admin-sidebar .nav-link-item {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem 0.95rem;
+  border-radius: 10px;
+  color: rgba(250, 248, 245, 0.8);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.18s ease;
+}
+
+.admin-sidebar .nav-link-item:hover {
+  background-color: var(--admin-sidebar-hover);
+  color: #ffffff;
+}
+
+.admin-sidebar .nav-link-item.active {
+  background-color: var(--admin-accent);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(200, 125, 50, 0.3);
+}
+
+.admin-main {
+  flex-grow: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* trên màn hình nhỏ thì sidebar thu gọn thành thanh trên cùng dễ cuộn */
+@media (max-width: 991.98px) {
+  .admin-shell {
+    flex-direction: column;
+  }
+  .admin-sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+  }
+}
+
+/* thẻ giao diện thống kê và bảng quản trị */
+.admin-card {
+  background-color: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--admin-radius);
+  box-shadow: var(--admin-shadow);
+}
+
+.kpi-icon-box {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+}
+
+/* nút hành động đồng bộ bảng màu */
+.btn-admin-primary {
+  background-color: var(--admin-primary);
+  border-color: var(--admin-primary);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 10px;
+}
+
+.btn-admin-primary:hover,
+.btn-admin-primary:focus {
+  background-color: var(--admin-primary-hover);
+  border-color: var(--admin-primary-hover);
+  color: #ffffff;
+}
+
+.btn-admin-accent {
+  background-color: var(--admin-accent);
+  border-color: var(--admin-accent);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 10px;
+}
+
+.btn-admin-accent:hover,
+.btn-admin-accent:focus {
+  background-color: var(--admin-accent-hover);
+  border-color: var(--admin-accent-hover);
+  color: #ffffff;
+}
+
+/* bảng dữ liệu rõ ràng, dễ quét thông tin */
+.admin-table thead th {
+  background-color: var(--admin-soft);
+  color: var(--admin-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-bottom: 1px solid var(--admin-border);
+  white-space: nowrap;
+}
+
+.admin-table tbody td {
+  vertical-align: middle;
+  border-color: #f0ebe2;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--admin-primary);
+  box-shadow: 0 0 0 0.2rem rgba(27, 67, 50, 0.14);
+}
