@@ -12,10 +12,10 @@ const api = axios.create({
   timeout: 20000,
 });
 
-// tự động đính kèm Bearer token trước mỗi request gửi sang backend
+// tự động đính kèm Bearer token lưu trong sessionStorage trước mỗi request gửi sang backend
 api.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem(ADMIN_TOKEN_KEY);
+    const token = sessionStorage.getItem(ADMIN_TOKEN_KEY);
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
@@ -33,11 +33,14 @@ api.interceptors.response.use(
       error.response?.data?.message ||
       "Không thể kết nối máy chủ backend, vui lòng kiểm tra cổng 3000.";
 
-    if (status === 401 && localStorage.getItem(ADMIN_TOKEN_KEY)) {
+    if (status === 401 && sessionStorage.getItem(ADMIN_TOKEN_KEY)) {
       const requestUrl = error.config?.url || "";
       if (!requestUrl.includes("/auth/staff/login")) {
-        localStorage.removeItem(ADMIN_TOKEN_KEY);
-        localStorage.removeItem(ADMIN_USER_KEY);
+        sessionStorage.removeItem(ADMIN_TOKEN_KEY);
+        sessionStorage.removeItem(ADMIN_USER_KEY);
+        if (window.location.pathname !== "/login") {
+          window.location.replace("/login");
+        }
       }
     }
 

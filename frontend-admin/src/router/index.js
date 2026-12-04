@@ -92,9 +92,11 @@ router.beforeEach((to) => {
     document.title = `${to.meta.title} — Quản trị Thư Viện`;
   }
 
-  // nếu trang yêu cầu đăng nhập mà chưa có phiên thì chuyển về /login
+  // nếu trang yêu cầu đăng nhập mà chưa có phiên thì chuyển thẳng về /login
   if (to.meta?.requiresAuth && !authStore.isLoggedIn) {
-    return { name: "admin-login", query: { redirect: to.fullPath } };
+    return to.fullPath && to.fullPath !== "/"
+      ? { name: "admin-login", query: { redirect: to.fullPath } }
+      : { name: "admin-login" };
   }
 
   // nếu đã đăng nhập mà mở /login thì chuyển thẳng vào Dashboard

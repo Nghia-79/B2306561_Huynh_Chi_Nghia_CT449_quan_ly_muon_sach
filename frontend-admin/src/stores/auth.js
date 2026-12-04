@@ -5,9 +5,13 @@ import { defineStore } from "pinia";
 import { ADMIN_TOKEN_KEY, ADMIN_USER_KEY } from "@/services/api";
 import { authApi } from "@/services/admin.service";
 
+// dọn sạch phiên cũ trong localStorage (nếu có) để cổng quản trị luôn dùng sessionStorage an toàn hơn
+localStorage.removeItem(ADMIN_TOKEN_KEY);
+localStorage.removeItem(ADMIN_USER_KEY);
+
 function loadSavedUser() {
   try {
-    const raw = localStorage.getItem(ADMIN_USER_KEY);
+    const raw = sessionStorage.getItem(ADMIN_USER_KEY);
     return raw ? JSON.parse(raw) : null;
   } catch (_) {
     return null;
@@ -15,27 +19,27 @@ function loadSavedUser() {
 }
 
 export const useAdminAuthStore = defineStore("adminAuth", () => {
-  const token = ref(localStorage.getItem(ADMIN_TOKEN_KEY) || "");
+  const token = ref(sessionStorage.getItem(ADMIN_TOKEN_KEY) || "");
   const user = ref(loadSavedUser());
 
   const isLoggedIn = computed(() => Boolean(token.value && user.value));
   const isAdmin = computed(() => user.value?.ChucVu === "Admin");
 
-  // lưu đồng bộ token và thông tin nhân viên vào store và localStorage
+  // lưu đồng bộ token và thông tin nhân viên vào store và sessionStorage (mở tab mới sẽ yêu cầu đăng nhập lại)
   function setSession(newToken, newUser) {
     token.value = newToken || "";
     user.value = newUser || null;
 
     if (token.value) {
-      localStorage.setItem(ADMIN_TOKEN_KEY, token.value);
+      sessionStorage.setItem(ADMIN_TOKEN_KEY, token.value);
     } else {
-      localStorage.removeItem(ADMIN_TOKEN_KEY);
+      sessionStorage.removeItem(ADMIN_TOKEN_KEY);
     }
 
     if (user.value) {
-      localStorage.setItem(ADMIN_USER_KEY, JSON.stringify(user.value));
+      sessionStorage.setItem(ADMIN_USER_KEY, JSON.stringify(user.value));
     } else {
-      localStorage.removeItem(ADMIN_USER_KEY);
+      sessionStorage.removeItem(ADMIN_USER_KEY);
     }
   }
 
