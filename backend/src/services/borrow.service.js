@@ -356,7 +356,12 @@ async function listAllBorrows(query = {}) {
   const maSach = String(query.MaSach || "").trim().toUpperCase();
   const overdueOnly = String(query.overdueOnly || "").toLowerCase() === "true";
 
-  if (status && status !== "all") {
+  // hỗ trợ lọc theo nhóm "active" (cần xử lý) và "history" (đã hoàn tất) cho giao diện quản trị
+  if (status === "active") {
+    match.TrangThai = { $in: ["ChoDuyet", "DangMuon"] };
+  } else if (status === "history") {
+    match.TrangThai = { $in: ["DaTra", "TuChoi", "DaHuy"] };
+  } else if (status && status !== "all") {
     match.TrangThai = status;
   }
   if (maDocGia) {

@@ -18,7 +18,7 @@ const pagination = ref({ page: 1, limit: 12, total: 0, totalPages: 1 });
 
 const filters = reactive({
   search: "",
-  TrangThai: "all",
+  TrangThai: "active",
   overdueOnly: false,
   page: 1,
 });
@@ -32,13 +32,12 @@ const rejectModal = reactive({
 });
 
 const statusTabs = [
-  { key: "all", label: "Tất cả", overdue: false },
+  { key: "active", label: "Cần xử lý", overdue: false },
   { key: "ChoDuyet", label: "Chờ duyệt", overdue: false },
   { key: "DangMuon", label: "Đang mượn", overdue: false },
   { key: "overdue", label: "Quá hạn", overdue: true },
-  { key: "DaTra", label: "Đã trả", overdue: false },
-  { key: "TuChoi", label: "Từ chối", overdue: false },
-  { key: "DaHuy", label: "Đã hủy", overdue: false },
+  { key: "history", label: "Lịch sử", overdue: false },
+  { key: "all", label: "Tất cả", overdue: false },
 ];
 
 // tải danh sách phiếu mượn theo bộ lọc hiện tại

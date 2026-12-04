@@ -169,9 +169,9 @@ function handleLogout() {
           <div class="col-md-3">
             <h6 class="fw-bold text-white mb-2 small text-uppercase">Liên hệ thư viện</h6>
             <ul class="list-unstyled small text-white-50 mb-0 lh-lg">
-              <li><i class="bi bi-geo-alt me-1 text-warning"></i>Khu II, ĐH Cần Thơ, Ninh Kiều</li>
-              <li><i class="bi bi-clock me-1 text-warning"></i>Thứ 2 – Thứ 7: 07:30 – 17:00</li>
-              <li><i class="bi bi-telephone me-1 text-warning"></i>0901 000 001</li>
+              <li><i class="bi bi-geo-alt me-1 text-warning"></i>ĐH Cần Thơ, Ninh Kiều</li>
+              <li><i class="bi bi-clock me-1 text-warning"></i>07:30 – 17:00</li>
+              <li><i class="bi bi-telephone me-1 text-warning"></i>0932 999 892</li>
             </ul>
           </div>
         </div>

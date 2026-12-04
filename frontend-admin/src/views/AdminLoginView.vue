@@ -35,12 +35,6 @@ async function handleSubmit() {
     submitting.value = false;
   }
 }
-
-// điền nhanh tài khoản mẫu để tiện chuyển vai trò Admin / Thủ thư khi demo bảo vệ
-function fillDemo(identifier) {
-  form.identifier = identifier;
-  form.Password = "123456";
-}
 </script>
 
 <template>
@@ -75,7 +69,6 @@ function fillDemo(identifier) {
             v-model="form.identifier"
             type="text"
             class="form-control"
-            placeholder="Ví dụ: 0901000001 hoặc NV001"
             required
             autofocus
           />
@@ -87,7 +80,6 @@ function fillDemo(identifier) {
             v-model="form.Password"
             type="password"
             class="form-control"
-            placeholder="Nhập mật khẩu..."
             required
           />
         </div>
@@ -97,29 +89,6 @@ function fillDemo(identifier) {
           Đăng nhập cổng quản trị
         </button>
       </form>
-
-      <!-- hộp điền nhanh 2 tài khoản mẫu để test phân quyền Admin và Thủ thư -->
-      <div class="mt-4 p-3 rounded-3 small" style="background-color: var(--admin-soft)">
-        <div class="fw-semibold mb-2" style="color: var(--admin-primary)">
-          Tài khoản demo (mật khẩu: 123456):
-        </div>
-        <div class="d-flex gap-2">
-          <button
-            type="button"
-            class="btn btn-sm btn-outline-dark flex-grow-1"
-            @click="fillDemo('NV001')"
-          >
-            <i class="bi bi-shield-check me-1"></i>Admin (NV001)
-          </button>
-          <button
-            type="button"
-            class="btn btn-sm btn-outline-secondary flex-grow-1"
-            @click="fillDemo('NV002')"
-          >
-            <i class="bi bi-person-badge me-1"></i>Thủ thư (NV002)
-          </button>
-        </div>
-      </div>
 
       <div class="text-center mt-4">
         <a

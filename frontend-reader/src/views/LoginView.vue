@@ -35,12 +35,6 @@ async function handleSubmit() {
     submitting.value = false;
   }
 }
-
-// điền nhanh tài khoản độc giả mẫu để thuận tiện kiểm thử khi trình bày đồ án
-function fillDemoReader() {
-  form.identifier = "0911000001";
-  form.Password = "123456";
-}
 </script>
 
 <template>
@@ -93,19 +87,6 @@ function fillDemoReader() {
             Đăng nhập
           </button>
         </form>
-
-        <!-- gợi ý tài khoản mẫu để test nhanh -->
-        <div class="mt-4 p-3 rounded-3 small" style="background-color: var(--lib-surface-soft)">
-          <div class="d-flex justify-content-between align-items-center">
-            <div>
-              <div class="fw-semibold" style="color: var(--lib-primary)">Tài khoản độc giả mẫu:</div>
-              <div class="text-muted font-monospace">0911000001 · mật khẩu: 123456</div>
-            </div>
-            <button type="button" class="btn btn-sm btn-lib-outline" @click="fillDemoReader">
-              Điền nhanh
-            </button>
-          </div>
-        </div>
 
         <p class="text-center small text-muted mt-4 mb-0">
           Chưa có thẻ thư viện?
