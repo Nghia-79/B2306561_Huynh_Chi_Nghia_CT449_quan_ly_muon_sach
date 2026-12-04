@@ -26,7 +26,7 @@ async function handleSubmit() {
       identifier: form.identifier.trim(),
       Password: form.Password,
     });
-    toastStore.success("Chào mừng bạn quay lại Thư viện CT449!");
+    toastStore.success("Chào mừng bạn quay lại Thư Viện!");
     const target = String(route.query.redirect || "/");
     router.replace(target);
   } catch (err) {

@@ -54,7 +54,7 @@ function handleLogout() {
           <i class="bi bi-shield-check fs-5"></i>
         </span>
         <div class="lh-sm">
-          <div class="font-editorial fw-bold text-white">Thư Viện CT449</div>
+          <div class="font-editorial fw-bold text-white">Thư Viện</div>
           <small class="text-white-50" style="font-size: 0.72rem">Cổng Quản Trị · :3002</small>
         </div>
       </div>

@@ -89,7 +89,7 @@ router.beforeEach((to) => {
   const authStore = useAdminAuthStore();
 
   if (to.meta?.title) {
-    document.title = `${to.meta.title} — Quản trị Thư viện CT449`;
+    document.title = `${to.meta.title} — Quản trị Thư Viện`;
   }
 
   // nếu trang yêu cầu đăng nhập mà chưa có phiên thì chuyển về /login

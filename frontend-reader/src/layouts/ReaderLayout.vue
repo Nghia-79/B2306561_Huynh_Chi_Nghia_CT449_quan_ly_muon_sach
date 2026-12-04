@@ -18,8 +18,8 @@ function handleLogout() {
 
 <template>
   <div class="d-flex flex-column min-vh-100">
-    <!-- thanh điều hướng chính cố định ở đầu trang -->
-    <header class="sticky-top bg-white border-bottom" style="border-color: var(--lib-border) !important">
+    <!-- thanh điều hướng chính ở đầu trang (cuộn tự nhiên theo trang, không dính cố định) -->
+    <header class="bg-white border-bottom" style="border-color: var(--lib-border) !important">
       <nav class="navbar navbar-expand-lg py-2">
         <div class="container">
           <!-- logo thương hiệu thư viện -->
@@ -32,7 +32,7 @@ function handleLogout() {
             </span>
             <div class="lh-1">
               <div class="font-editorial fw-bold fs-6" style="color: var(--lib-primary)">
-                Thư Viện CT449
+                Thư Viện
               </div>
               <small class="text-muted" style="font-size: 0.72rem">Cổng Độc Giả</small>
             </div>
@@ -84,17 +84,6 @@ function handleLogout() {
 
             <!-- khu vực tài khoản bên phải -->
             <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
-              <a
-                href="http://localhost:3002"
-                target="_blank"
-                rel="noopener"
-                class="btn btn-sm btn-outline-secondary d-none d-xl-inline-flex align-items-center gap-1"
-                title="Mở Cổng Thủ thư / Quản trị viên ở cổng 3002"
-              >
-                <i class="bi bi-shield-lock"></i>
-                <span>Cổng Quản trị</span>
-              </a>
-
               <template v-if="authStore.isLoggedIn">
                 <div class="dropdown">
                   <button
@@ -162,7 +151,7 @@ function handleLogout() {
         <div class="row g-4">
           <div class="col-md-5">
             <h6 class="font-editorial fw-bold text-white mb-2">
-              <i class="bi bi-book-half me-2 text-warning"></i>Hệ thống Quản lý Mượn Sách CT449
+              <i class="bi bi-book-half me-2 text-warning"></i>Hệ thống Quản lý Mượn Sách Thư Viện
             </h6>
             <p class="small text-white-50 mb-0">
               Ứng dụng web xây dựng theo ngăn xếp MEVN (MongoDB Native Driver, Express, Vue 3, Node.js)
@@ -188,7 +177,7 @@ function handleLogout() {
         </div>
         <hr class="border-secondary my-3 opacity-25" />
         <div class="d-flex flex-wrap justify-content-between small text-white-50">
-          <span>© 2026 Học phần CT449 – Phát triển ứng dụng Web</span>
+          <span>© 2026 Hệ thống Quản lý Mượn Sách Thư Viện</span>
           <span>Huỳnh Chí Nghĩa · B2306561</span>
         </div>
       </div>

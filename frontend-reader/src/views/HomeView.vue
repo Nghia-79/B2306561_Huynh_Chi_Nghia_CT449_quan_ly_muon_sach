@@ -59,7 +59,7 @@ onMounted(loadHomeData);
             class="badge rounded-pill px-3 py-2 mb-3 fw-semibold"
             style="background-color: rgba(200, 125, 50, 0.25); color: #f8d8a8"
           >
-            <i class="bi bi-stars me-1"></i>Thư viện số trực tuyến CT449
+            <i class="bi bi-stars me-1"></i>Thư viện số trực tuyến
           </span>
           <h1 class="display-6 fw-bold mb-3">
             Khám phá tri thức, đăng ký mượn sách nhanh chóng mọi lúc

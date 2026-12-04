@@ -55,7 +55,7 @@ function generateBookCoverSvg({ MaSach, TenSach, NguonGocTacGia, TheLoai }) {
 
   const palette = CATEGORY_PALETTES[TheLoai] || DEFAULT_PALETTE;
   const titleLines = wrapLines(TenSach, 17, 4);
-  const authorText = escapeXml(NguonGocTacGia || "Thư viện CT449");
+  const authorText = escapeXml(NguonGocTacGia || "Thư Viện");
   const categoryText = escapeXml(TheLoai || "Tổng hợp").toUpperCase();
   const codeText = escapeXml(MaSach);
 
@@ -108,7 +108,7 @@ function generateBookCoverSvg({ MaSach, TenSach, NguonGocTacGia, TheLoai }) {
   <circle cx="192" cy="404" r="5" fill="${palette.accent}" fill-opacity="0.85" />
 
   <!-- mã sách ở chân bìa -->
-  <text x="192" y="452" text-anchor="middle" font-family="Consolas, monospace" font-size="12" letter-spacing="2" fill="${palette.paper}" fill-opacity="0.65">${codeText} · THƯ VIỆN CT449</text>
+  <text x="192" y="452" text-anchor="middle" font-family="Consolas, monospace" font-size="12" letter-spacing="2" fill="${palette.paper}" fill-opacity="0.65">${codeText} · THƯ VIỆN</text>
 </svg>`;
 
   const fileName = `${MaSach.toLowerCase()}.svg`;

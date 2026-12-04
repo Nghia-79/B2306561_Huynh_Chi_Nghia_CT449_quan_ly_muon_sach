@@ -143,7 +143,7 @@ watch(
     <div class="row g-4">
       <!-- cột bộ lọc bên trái -->
       <aside class="col-lg-3">
-        <div class="lib-card p-3 sticky-top" style="top: 84px">
+        <div class="lib-card p-3 sticky-top" style="top: 20px">
           <div class="d-flex justify-content-between align-items-center mb-3">
             <h6 class="fw-bold mb-0" style="color: var(--lib-primary)">
               <i class="bi bi-funnel me-1"></i>Bộ lọc tìm kiếm

@@ -89,7 +89,7 @@ router.beforeEach((to) => {
   const authStore = useAuthStore();
 
   if (to.meta?.title) {
-    document.title = `${to.meta.title} — Thư viện CT449`;
+    document.title = `${to.meta.title} — Thư Viện`;
   }
 
   // chưa đăng nhập mà vào trang cá nhân -> chuyển hướng sang trang đăng nhập kèm đường dẫn quay lại
